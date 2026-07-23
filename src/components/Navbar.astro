@@ -1,0 +1,165 @@
+---
+import { site, type NavLink } from '../config/site';
+
+interface Props {
+  brand?: string;
+  links?: NavLink[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  brand = site.brand,
+  links = site.navigation,
+  ctaLabel = site.cta.label,
+  ctaHref = site.cta.href,
+} = Astro.props;
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md"
+>
+  <nav
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
+    aria-label="Hauptnavigation"
+  >
+    <a
+      href="/"
+      class="shrink-0 text-lg font-bold tracking-tight text-slate-50 transition-colors hover:text-sky-300"
+    >
+      {brand}
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex" role="list">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={ctaHref}
+        class="cta-glow hidden rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition duration-300 hover:bg-sky-400 md:inline-flex"
+      >
+        {ctaLabel}
+      </a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex items-center justify-center rounded-lg border border-slate-700 p-2 text-slate-200 transition hover:border-slate-500 hover:bg-slate-900 md:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Menü öffnen"
+      >
+        <svg
+          id="icon-open"
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          id="icon-close"
+          class="hidden size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-slate-800 md:hidden"
+    hidden
+  >
+    <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6" role="list">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2">
+        <a
+          href={ctaHref}
+          class="cta-glow mobile-link block rounded-lg bg-sky-500 px-3 py-2.5 text-center text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+        >
+          {ctaLabel}
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .cta-glow {
+    box-shadow: 0 0 0 0 rgb(56 189 248 / 0);
+    transition:
+      box-shadow 0.3s ease,
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .cta-glow:hover {
+    box-shadow:
+      0 0 20px rgb(56 189 248 / 0.45),
+      0 0 40px rgb(14 165 233 / 0.2);
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  if (toggle && menu && iconOpen && iconClose) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    menu.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+</script>

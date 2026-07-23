@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../config/site';
+
+const { legal, brand } = site;
+---
+
+<Layout
+  title={`AGB — ${brand}`}
+  description={`Allgemeine Geschäftsbedingungen von ${legal.companyName}.`}
+>
+  <Navbar />
+  <main id="main-content">
+    <LegalPage title="Allgemeine Geschäftsbedingungen" lastUpdated={legal.lastUpdated}>
+      <section aria-labelledby="agb-geltung">
+        <h2 id="agb-geltung">1. Geltungsbereich</h2>
+        <p>
+          Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge
+          zwischen {legal.companyName} (nachfolgend „Anbieter“) und seinen
+          Kunden über die Erbringung von Dienstleistungen, insbesondere im
+          Bereich Beratung, Konzeption, Design und digitale Entwicklung, soweit
+          nicht ausdrücklich etwas anderes schriftlich vereinbart wurde.
+        </p>
+        <p>
+          Abweichende, entgegenstehende oder ergänzende AGB des Kunden werden
+          nur dann Vertragsbestandteil, wenn der Anbieter ihrer Geltung
+          ausdrücklich schriftlich zugestimmt hat.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-vertrag">
+        <h2 id="agb-vertrag">2. Vertragsgegenstand und Vertragsschluss</h2>
+        <p>
+          Gegenstand der Leistungen ist die im jeweiligen Angebot, Briefing oder
+          der Auftragsbestätigung beschriebene Leistung. Angebote des Anbieters
+          sind freibleibend, sofern nicht ausdrücklich als verbindlich
+          gekennzeichnet.
+        </p>
+        <p>
+          Ein Vertrag kommt durch schriftliche oder elektronische
+          Auftragsbestätigung des Anbieters oder durch Beginn der
+          Leistungserbringung auf Basis eines angenommenen Angebots zustande.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-mitwirkung">
+        <h2 id="agb-mitwirkung">3. Mitwirkungspflichten des Kunden</h2>
+        <p>
+          Der Kunde stellt dem Anbieter rechtzeitig alle für die Leistung
+          erforderlichen Informationen, Zugänge, Inhalte und Freigaben zur
+          Verfügung. Verzögerungen aufgrund fehlender Mitwirkung gehen nicht zu
+          Lasten des Anbieters und können Fristen sowie Vergütung anpassen.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-preise">
+        <h2 id="agb-preise">4. Preise und Zahlung</h2>
+        <p>
+          Es gelten die im Angebot genannten Preise. Sofern nicht anders
+          angegeben, verstehen sich Preise zuzüglich der gesetzlichen
+          Umsatzsteuer.
+        </p>
+        <p>
+          Rechnungen sind innerhalb von 14 Tagen nach Rechnungsdatum ohne Abzug
+          zur Zahlung fällig, sofern nichts anderes vereinbart ist. Bei
+          Zahlungsverzug ist der Anbieter berechtigt, gesetzliche Verzugszinsen
+          sowie weitere Verzugsschäden geltend zu machen.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-abnahme">
+        <h2 id="agb-abnahme">5. Abnahme und Freigaben</h2>
+        <p>
+          Arbeitsergebnisse (z. B. Designs, Prototypen, Websites, Features)
+          gelten als abgenommen, wenn der Kunde sie ausdrücklich freigibt oder
+          innerhalb einer angemessenen Frist nach Übergabe keine wesentlichen
+          Mängel schriftlich rügt.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-nutzungsrechte">
+        <h2 id="agb-nutzungsrechte">6. Nutzungsrechte</h2>
+        <p>
+          Bis zur vollständigen Bezahlung verbleiben alle Rechte an den
+          erbrachten Leistungen beim Anbieter. Nach vollständiger Zahlung erhält
+          der Kunde die im Angebot vereinbarten Nutzungsrechte.
+        </p>
+        <p>
+          Nicht übertragene Rechte, insbesondere an Entwürfen, Konzepten,
+          Zwischenergebnissen sowie an Tools, Libraries und Frameworks Dritter,
+          verbleiben beim jeweiligen Rechtsinhaber.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-gewährleistung">
+        <h2 id="agb-gewährleistung">7. Gewährleistung und Haftung</h2>
+        <p>
+          Der Anbieter erbringt seine Leistungen mit branchenüblicher Sorgfalt.
+          Für Mängel gilt die gesetzliche Gewährleistung, soweit nicht anders
+          vereinbart.
+        </p>
+        <p>
+          Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit
+          sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leichter
+          Fahrlässigkeit haftet der Anbieter nur bei Verletzung wesentlicher
+          Vertragspflichten und begrenzt auf den vorhersehbaren,
+          vertragstypischen Schaden.
+        </p>
+        <p>
+          Die Haftung für Datenverlust ist auf den typischen
+          Wiederherstellungsaufwand beschränkt, der bei regelmäßiger und
+          gefahrentsprechender Anfertigung von Sicherungskopien durch den Kunden
+          eingetreten wäre.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-vertraulichkeit">
+        <h2 id="agb-vertraulichkeit">8. Vertraulichkeit</h2>
+        <p>
+          Beide Parteien verpflichten sich, vertrauliche Informationen der
+          jeweils anderen Partei nicht an Dritte weiterzugeben und nur für die
+          Vertragsdurchführung zu verwenden, soweit keine gesetzliche
+          Offenlegungspflicht besteht.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-laufzeit">
+        <h2 id="agb-laufzeit">9. Laufzeit und Kündigung</h2>
+        <p>
+          Projektbezogene Verträge enden mit Erfüllung der vereinbarten
+          Leistung. Laufende Betreuungs- oder Retainer-Verträge können mit einer
+          Frist von 30 Tagen zum Monatsende gekündigt werden, sofern nichts
+          anderes vereinbart ist.
+        </p>
+        <p>
+          Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt
+          unberührt.
+        </p>
+      </section>
+
+      <section aria-labelledby="agb-schluss">
+        <h2 id="agb-schluss">10. Schlussbestimmungen</h2>
+        <p>
+          Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des
+          UN-Kaufrechts.
+        </p>
+        <p>
+          Sofern der Kunde Kaufmann, juristische Person des öffentlichen Rechts
+          oder öffentlich-rechtliches Sondervermögen ist, ist Gerichtsstand{' '}
+          {legal.city}.
+        </p>
+        <p>
+          Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden,
+          bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
+        </p>
+        <p>
+          Anbieter: {legal.companyName}, {legal.street}, {legal.zip}{' '}
+          {legal.city}
+        </p>
+      </section>
+    </LegalPage>
+  </main>
+  <Footer />
+</Layout>

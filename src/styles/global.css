@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/*
+  Design-Tokens pro Kundenprojekt anpassen:
+  - --color-surface / --color-accent → Markenfarben
+  - --font-sans → Markenschrift (Google Fonts Link in Layout.astro sync halten)
+*/
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #090d16;
+  --color-surface-elevated: #0f1524;
+  --color-accent: #38bdf8;
+  --color-accent-strong: #0ea5e9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface font-sans text-slate-50 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sky-400;
+  }
+}

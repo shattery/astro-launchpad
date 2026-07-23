@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../config/site';
+
+const { legal, brand } = site;
+---
+
+<Layout
+  title={`Impressum — ${brand}`}
+  description={`Impressum und Anbieterkennzeichnung von ${legal.companyName}.`}
+>
+  <Navbar />
+  <main id="main-content">
+    <LegalPage title="Impressum" lastUpdated={legal.lastUpdated}>
+      <section aria-labelledby="impressum-angaben">
+        <h2 id="impressum-angaben">Angaben gemäß § 5 TMG</h2>
+        <address>
+          <p>
+            <strong>{legal.companyName}</strong><br />
+            {legal.street}<br />
+            {legal.zip} {legal.city}<br />
+            {legal.country}
+          </p>
+        </address>
+      </section>
+
+      <section aria-labelledby="impressum-vertretung">
+        <h2 id="impressum-vertretung">Vertreten durch</h2>
+        <p>{legal.representedBy}</p>
+      </section>
+
+      <section aria-labelledby="impressum-kontakt">
+        <h2 id="impressum-kontakt">Kontakt</h2>
+        <p>
+          Telefon: <a href={`tel:${legal.phone.replace(/\s+/g, '')}`}>{legal.phone}</a
+          ><br />
+          E-Mail:
+          <a href={`mailto:${legal.email}`}>{legal.email}</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="impressum-register">
+        <h2 id="impressum-register">Registereintrag</h2>
+        <p>
+          Registergericht: {legal.registerCourt}<br />
+          Registernummer: {legal.registerNumber}
+        </p>
+      </section>
+
+      <section aria-labelledby="impressum-ust">
+        <h2 id="impressum-ust">Umsatzsteuer-ID</h2>
+        <p>
+          Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG:<br />
+          {legal.vatId}
+        </p>
+      </section>
+
+      <section aria-labelledby="impressum-verantwortlich">
+        <h2 id="impressum-verantwortlich">
+          Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+        </h2>
+        <p>{legal.contentResponsible}</p>
+      </section>
+
+      <section aria-labelledby="impressum-haftung-inhalte">
+        <h2 id="impressum-haftung-inhalte">Haftung für Inhalte</h2>
+        <p>
+          Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte
+          auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach
+          §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht
+          verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
+          überwachen oder nach Umständen zu forschen, die auf eine
+          rechtswidrige Tätigkeit hinweisen.
+        </p>
+        <p>
+          Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
+          Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+          Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der
+          Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden
+          von entsprechenden Rechtsverletzungen werden wir diese Inhalte
+          umgehend entfernen.
+        </p>
+      </section>
+
+      <section aria-labelledby="impressum-haftung-links">
+        <h2 id="impressum-haftung-links">Haftung für Links</h2>
+        <p>
+          Unser Angebot enthält ggf. Links zu externen Websites Dritter, auf
+          deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese
+          fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der
+          verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
+          Seiten verantwortlich.
+        </p>
+      </section>
+    </LegalPage>
+  </main>
+  <Footer />
+</Layout>
